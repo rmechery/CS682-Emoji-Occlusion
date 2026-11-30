@@ -14,11 +14,11 @@ data/casia_coords.json*
 # ...except the small split, which is committed on purpose
 !data/casia_split.json
 
-# Local outputs
-models/
-cache/
-results/
-runs/
+# Local outputs (top level only: a bare "models/" would also ignore facefilter/models/)
+/models/
+/cache/
+/results/
+/runs/
 
 # Python / OS / editors
 __pycache__/

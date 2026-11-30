@@ -210,7 +210,9 @@ class CNNClassifier(nn.Module):
 
     def normalize(self, x):
         """uint8 (0-255) images N x 3 x H x W -> model input."""
-        x = x.float()
+        # contiguous(): channels-last input (e.g. a numpy HWC->CHW transpose) keeps that layout
+        # through the convs, and the notebook's flatten() uses .view(), which then fails.
+        x = x.float().contiguous()
         if self.verbatim:
             return x                       # the notebook: raw 0-255 values
         return (x / 255 - self.mean) / self.std

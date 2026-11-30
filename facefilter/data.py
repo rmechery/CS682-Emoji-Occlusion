@@ -99,7 +99,7 @@ def to_chw(img, size, resample=Image.BILINEAR):
     """PIL image -> uint8 array 3 x size x size."""
     if img.size != (size, size):
         img = img.resize((size, size), resample)
-    return np.asarray(img, dtype=np.uint8).transpose(2, 0, 1)
+    return np.ascontiguousarray(np.asarray(img, dtype=np.uint8).transpose(2, 0, 1))
 
 
 def split_tensors(split, size, cfg=None):

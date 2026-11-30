@@ -69,7 +69,7 @@ def preprocess(img, record, prep):
                         round(cx * w + half), round(cy * h + half)))  # outside -> black
     if img.size != (INPUT_SIZE, INPUT_SIZE):
         img = img.resize((INPUT_SIZE, INPUT_SIZE), RESAMPLE[prep.resample])
-    return np.asarray(img, dtype=np.uint8).transpose(2, 0, 1)
+    return np.ascontiguousarray(np.asarray(img, dtype=np.uint8).transpose(2, 0, 1))
 
 
 def prewhiten(x):

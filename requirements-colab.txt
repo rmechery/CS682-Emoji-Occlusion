@@ -1,0 +1,5 @@
+# Installed by every notebook's setup cell. Colab already ships torch, numpy, pillow,
+# matplotlib and pandas; they are deliberately NOT reinstalled (a mismatched torch would
+# break CUDA). Only what Colab may lack is pinned here.
+h5py==3.16.0          # reads weights/facenet_keras.h5
+# Optional (notebook 00, RUN_MEDIAPIPE=True only): mediapipe==1.1.0

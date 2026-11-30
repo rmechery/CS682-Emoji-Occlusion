@@ -1,0 +1,37 @@
+# Staging copy of the Google Drive folder (dataset, weights): upload it, never commit it
+drive_upload/
+
+# Large files belong on Drive
+*.zip
+*.h5
+*.keras
+*.pt
+*.pth
+*.npz
+*.npy
+archive/
+data/casia_coords.json*
+# ...except the small split, which is committed on purpose
+!data/casia_split.json
+
+# Local outputs
+models/
+cache/
+results/
+runs/
+
+# Python / OS / editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+.claude/settings.local.json
+
+# The group members' original folders are kept exactly as they are (small files)
+!lindsay_original/**
+!henry_original/**
+
+# claude 
+.claude/
+prompt.md
